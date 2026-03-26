@@ -1,0 +1,152 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@font-face {
+  font-family: "Plus Jakarta Sans";
+  src: url("/assets/fonts/PlusJakartaSans.woff2") format("woff2");
+  font-weight: 300 700;
+  font-display: swap;
+}
+
+@layer base {
+  :root {
+    --radius: 0.625rem;
+    --background: 0.965 0.004 286;
+    --foreground: 0.13 0.02 286;
+    --card: 1 0 0;
+    --card-foreground: 0.13 0.02 286;
+    --popover: 1 0 0;
+    --popover-foreground: 0.13 0.02 286;
+    --primary: 0.43 0.18 302;
+    --primary-foreground: 1 0 0;
+    --hero-purple: 0.29 0.14 302;
+    --today-bg: 0.945 0.03 302;
+    --secondary: 0.97 0.005 286;
+    --secondary-foreground: 0.43 0.18 302;
+    --muted: 0.96 0.004 286;
+    --muted-foreground: 0.48 0.01 286;
+    --accent: 0.945 0.03 302;
+    --accent-foreground: 0.43 0.18 302;
+    --destructive: 0.577 0.245 27.325;
+    --destructive-foreground: 0.985 0 0;
+    --border: 0.91 0.005 286;
+    --input: 0.91 0.005 286;
+    --ring: 0.43 0.18 302;
+    --chart-1: 0.646 0.222 41.116;
+    --chart-2: 0.6 0.118 184.704;
+    --chart-3: 0.398 0.07 227.392;
+    --chart-4: 0.828 0.189 84.429;
+    --chart-5: 0.769 0.188 70.08;
+    --sidebar: 0.985 0 0;
+    --sidebar-foreground: 0.145 0 0;
+    --sidebar-primary: 0.43 0.18 302;
+    --sidebar-primary-foreground: 1 0 0;
+    --sidebar-accent: 0.97 0 0;
+    --sidebar-accent-foreground: 0.205 0 0;
+    --sidebar-border: 0.922 0 0;
+    --sidebar-ring: 0.43 0.18 302;
+  }
+
+  .dark {
+    --background: 0.14 0.02 286;
+    --foreground: 0.94 0.005 286;
+    --card: 0.18 0.025 286;
+    --card-foreground: 0.94 0.005 286;
+    --popover: 0.18 0.025 286;
+    --popover-foreground: 0.94 0.005 286;
+    --primary: 0.65 0.18 302;
+    --primary-foreground: 0.1 0.02 302;
+    --hero-purple: 0.22 0.12 302;
+    --today-bg: 0.22 0.06 302;
+    --secondary: 0.22 0.02 286;
+    --secondary-foreground: 0.65 0.18 302;
+    --muted: 0.22 0.015 286;
+    --muted-foreground: 0.6 0.01 286;
+    --accent: 0.25 0.05 302;
+    --accent-foreground: 0.65 0.18 302;
+    --destructive: 0.6 0.22 27;
+    --destructive-foreground: 0.98 0 0;
+    --border: 0.28 0.015 286;
+    --input: 0.28 0.015 286;
+    --ring: 0.65 0.18 302;
+    --sidebar: 0.18 0.025 286;
+    --sidebar-foreground: 0.94 0.005 286;
+    --sidebar-primary: 0.65 0.18 302;
+    --sidebar-primary-foreground: 0.1 0.02 302;
+    --sidebar-accent: 0.22 0.02 286;
+    --sidebar-accent-foreground: 0.94 0.005 286;
+    --sidebar-border: 0.28 0.015 286;
+    --sidebar-ring: 0.65 0.18 302;
+  }
+
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground;
+    font-family: "Plus Jakarta Sans", system-ui, sans-serif;
+  }
+}
+
+@media print {
+  .print\:hidden {
+    display: none !important;
+  }
+  body {
+    background: white !important;
+    color: black !important;
+    font-size: 11pt;
+  }
+  #duty-table-section {
+    overflow: visible !important;
+  }
+  #duty-table-section table {
+    width: 100% !important;
+    border-collapse: collapse;
+    page-break-inside: auto;
+  }
+  #duty-table-section thead tr th {
+    background: #7b2d8b !important;
+    color: white !important;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+    padding: 8px 12px;
+    font-size: 10pt;
+  }
+  #duty-table-section tbody tr td {
+    padding: 6px 12px;
+    border-bottom: 1px solid #e5e7eb;
+    font-size: 10pt;
+  }
+  #duty-table-section tbody tr:nth-child(even) td {
+    background: #f9f5fb !important;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+  /* Not Done rows: red highlight in print */
+  tr[data-notdone="true"],
+  tr[data-notdone="true"] td {
+    background-color: #fee2e2 !important;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+  /* Done rows: green highlight in print */
+  tr[data-done="true"],
+  tr[data-done="true"] td {
+    background-color: #dcfce7 !important;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+  /* Holiday rows: yellow highlight in print */
+  tr[data-holiday="true"],
+  tr[data-holiday="true"] td {
+    background-color: #fef9c3 !important;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+  @page {
+    margin: 1.5cm 1.2cm;
+    size: A4 portrait;
+  }
+}
